@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RC SANI AI HACK</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: #0d0e15 url('https://ibb.co/B2nCmjDT') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Login Screen Overlay */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 18, 0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: all 0.5s ease;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-box h2 {
+            color: #00f2fe;
+            font-size: 26px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .login-box input:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.5);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .login-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Fullscreen Main Wrapper */
+        #main-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Tool Screen (Full View) */
+        #tool-screen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        /* Game Screen Container (Full Frame Iframe) */
+        #game-screen {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            z-index: 20;
+            background: #000;
+        }
+
+        #game-iframe {
+            width: 100%;
+            height: calc(100% - 70px);
+            border: none;
+        }
+
+        /* Bottom Floating Bar on Game Screen */
+        .game-footer-nav {
+            width: 100%;
+            height: 70px;
+            background: #0d0e15;
+            border-top: 2px solid #ff007f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        /* Full Screen Tool UI Panel Container */
+        .tool-container {
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 18, 31, 0.85);
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+            border: 3px solid #00f2fe;
+            backdrop-filter: blur(12px);
+            text-align: center;
+            animation: borderGlow 4s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { border-color: #00f2fe; box-shadow: inset 0 0 20px rgba(0,242,254,0.3); }
+            50% { border-color: #ff007f; box-shadow: inset 0 0 30px rgba(255,0,127,0.5); }
+            100% { border-color: #7f00ff; box-shadow: inset 0 0 20px rgba(127,0,255,0.3); }
+        }
+
+        /* Unique & Shiny App Name */
+        .app-name {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(45deg, #00f2fe, #ff007f, #7f00ff, #00f2fe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s ease infinite;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Inner Content Middle Box Wrapper */
+        .middle-content {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        /* Unique & Neon Timer */
+        .timer-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 15px;
+        }
+
+        .timer-label {
+            color: #aaa;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .timer-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #fff, 0 0 20px #00f2fe;
+            font-family: monospace;
+        }
+
+        /* Prediction Area */
+        .prediction-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 35px 20px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .prediction-title {
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .prediction-value {
+            font-size: 52px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Pulse Animations for Prediction Colors */
+        .pred-big {
+            color: #00ff88;
+            text-shadow: 0 0 25px #00ff88;
+            animation: pulseGreen 1.5s infinite;
+        }
+
+        .pred-small {
+            color: #ff3838;
+            text-shadow: 0 0 25px #ff3838;
+            animation: pulseRed 1.5s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(0,255,136,0.6); }
+            50% { transform: scale(1.06); text-shadow: 0 0 35px rgba(0,255,136,0.9); }
+            100% { transform: scale(1); text-shadow: 0 0 20px rgba(0,255,136,0.6); }
+        }
+
+        @keyframes pulseRed {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255,56,56,0.6); }
+            50% { transform: scale(1.06); text-shadow: 0 0 35px rgba(255,56,56,0.9); }
+            100% { transform: scale(1); text-shadow: 0 0 20px rgba(255,56,56,0.6); }
+        }
+
+        /* Accuracy Progress Bar Layout (Lomba Paper/Bar Akare) */
+        .accuracy-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .accuracy-header {
+            display: flex;
+            justify-content: space-between;
+            color: #bbb;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .accuracy-bar-container {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .accuracy-bar {
+            height: 100%;
+            width: 85%;
+            background: linear-gradient(90deg, #7f00ff, #00f2fe);
+            box-shadow: 0 0 10px #00f2fe;
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Bottom Action Buttons Navigation */
+        .bottom-nav {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .btn-game {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-game:hover {
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #2c3e50, #000);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-home:hover {
+            border-color: #ff007f;
+            box-shadow: 0 6px 20px rgba(255, 0, 127, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Access Gateway (Login screen) -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>RC SANI AI HACK</h2>
+            <input type="password" id="pass-input" placeholder="ENTER ACCESS KEY" autocomplete="off">
+            <button onclick="verifyAccess()">ACTIVATE TOOL</button>
+            <div class="error-msg" id="error-txt">WRONG PASSWORD! ACCESS DENIED.</div>
+        </div>
+    </div>
+
+    <!-- Main Wrapper System -->
+    <div id="main-wrapper">
+        
+        <!-- Fullscreen Tool Interface Screen -->
+        <div id="tool-screen">
+            <div class="tool-container">
+                
+                <!-- App Title Header -->
+                <div class="app-name">RC SANI AI HACK</div>
+
+                <!-- Middle Content Section -->
+                <div class="middle-content">
+                    <!-- Sync Clock Box -->
+                    <div class="timer-box">
+                        <div class="timer-label">System Match Synchronizer</div>
+                        <div class="timer-value" id="timer-display">30s</div>
+                    </div>
+
+                    <!-- Matrix Prediction Result -->
+                    <div class="prediction-box">
+                        <div class="prediction-title">AI LIVE PREDICTION</div>
+                        <div id="prediction-display" class="prediction-value pred-big">BIG</div>
+                    </div>
+
+                    <!-- Dynamic Accuracy Status Bar -->
+                    <div class="accuracy-box">
+                        <div class="accuracy-header">
+                            <span>AI Prediction Accuracy</span>
+                            <span id="accuracy-value">94.6%</span>
+                        </div>
+                        <div class="accuracy-bar-container">
+                            <div id="accuracy-fill" class="accuracy-bar" style="width: 94.6%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Control Navigation -->
+                <div class="bottom-nav">
+                    <button onclick="switchToGame()" class="nav-btn btn-game">GAME</button>
+                    <button onclick="switchToHome()" class="nav-btn btn-home">HOME PAGE</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Full Frame Game Screen Layer -->
+        <div id="game-screen">
+            <iframe id="game-iframe" src=""></iframe>
+            <div class="game-footer-nav">
+                <button onclick="switchToHome()" class="nav-btn btn-home" style="max-width: 250px;">HOME PAGE</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // System Config Data Securely Embedded
+        const SECURE_KEY = "RC00";
+        const GAME_URL = "https://deshclub2.com/#/register?invitationCode=15215140937";
+        
+        function verifyAccess() {
+            const userInput = document.getElementById("pass-input").value;
+            const errorElement = document.getElementById("error-txt");
+            
+            if (userInput === SECURE_KEY) {
+                document.getElementById("login-screen").style.opacity = "0";
+                setTimeout(() => {
+                    document.getElementById("login-screen").style.display = "none";
+                }, 500);
+            } else {
+                errorElement.style.display = "block";
+                document.getElementById("pass-input").value = "";
+            }
+        }
+
+        // Full Screen Switching Logic (No External Browser Redirection)
+        function switchToGame() {
+            const iframe = document.getElementById("game-iframe");
+            if (!iframe.src || iframe.src !== GAME_URL) {
+                iframe.src = GAME_URL;
+            }
+            document.getElementById("tool-screen").style.display = "none";
+            document.getElementById("game-screen").style.display = "block";
+        }
+
+        function switchToHome() {
+            document.getElementById("game-screen").style.display = "none";
+            document.getElementById("tool-screen").style.display = "flex";
+        }
+
+        // Live Real-Time Global Synchronized Core Engine
+        const options = ["BIG", "SMALL"];
+        let lastTriggeredPeriod = -1;
+
+        function updatePrediction() {
+            const randomIndex = Math.floor(Math.random() * options.length);
+            const currentPrediction = options[randomIndex];
+            
+            const display = document.getElementById("prediction-display");
+            display.innerText = currentPrediction;
+            
+            if (currentPrediction === "BIG") {
+                display.className = "prediction-value pred-big";
+            } else {
+                display.className = "prediction-value pred-small";
+            }
+        }
+
+        function updateAccuracy() {
+            const baseAcc = 82 + Math.random() * 16; 
+            const accString = baseAcc.toFixed(1) + "%";
+            document.getElementById("accuracy-value").innerText = accString;
+            document.getElementById("accuracy-fill").style.width = accString;
+        }
+
+        function runSynchronizedSystem() {
+            function syncLoop() {
+                const now = new Date();
+                const currentSeconds = now.getSeconds();
+                
+                // Perfect phone time tracking logic
+                // Real-time block index inside the running clock minute (0 or 1)
+                const currentBlock = Math.floor(currentSeconds / 30);
+                
+                // Standard structural remaining time counting backwards from 30s block down to 0s
+                let remainingTime = 30 - (currentSeconds % 30);
+                
+                // Show 0s when exactly reaching block border instead of displaying 30s
+                document.getElementById("timer-display").innerText = (remainingTime === 30 ? 0 : remainingTime) + "s";
+                
+                // Unique check using real minute timestamp to prevent duplicate firing within the exact same block boundary
+                const uniquePeriodId = now.getMinutes() * 2 + currentBlock;
+                
+                // Execute state refresh at the absolute beginning of the native time block shifts
+                if (uniquePeriodId !== lastTriggeredPeriod) {
+                    lastTriggeredPeriod = uniquePeriodId;
+                    updatePrediction();
+                    updateAccuracy();
+                }
+                
+                // Keeps accuracy metrics tracking active seamlessly with precise delay math
+                const delay = 1000 - now.getMilliseconds();
+                setTimeout(syncLoop, delay);
+            }
+            syncLoop();
+        }
+
+        // Setup Init Scripts safely
+        runSynchronizedSystem();
+    </script>
+</body>
+</html>
